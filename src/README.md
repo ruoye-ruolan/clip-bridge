@@ -1,6 +1,6 @@
 # macOS Toolkit Source Guide
 
-Last updated: 2026-10-25.
+Last updated: 2026-12-21.
 
 ClipBridge's Mac application, installer, source packager and Linux companion are implemented in Rust. The Mac application calls AppKit through `objc2` for read-only clipboard access and macOS tools for SSH transfers and service management. The optional Linux companion uses Xvfb, xauth and xclip. There are no Python modules or Swift helper processes.
 
@@ -107,6 +107,21 @@ The packaging script does not build or install a binary. Keep platform and binar
 The GitHub workflow builds all four targets. A manual dispatch retains build artifacts; a version-tag push also creates or updates a draft release after verifying checksums. It refuses to modify a published release and never publishes automatically. Review platform validation, attachment contents and short release notes before publication. Default downloads use the exact tag matching the compiled Mac version; development builds without matching published assets must use local assets or explicit source setup.
 
 The Claude Code plugin runs the bootstrap from its cache but installs the native program into the managed user prefix. Services must never reference the plugin cache. Its skills have explicit setup, read-only status and diagnostic roles; see the [plugin guide](../docs/plugins.md).
+
+## Reproducing CI checks
+
+The [CI workflow](../.github/workflows/ci.yml) runs on pushes and pull requests to `master`. Both jobs use Rust 1.94.0 with rustfmt and Clippy. Run the commands from the repository root.
+
+- **mac** runs `make check` and `make test` for both crates on macOS.
+- **linux-companion** tests the companion on the Ubuntu host target. Install Zsh for the shell integration tests, then run the following commands.
+
+```sh
+cargo fmt --manifest-path remote/Cargo.toml --check
+cargo clippy --manifest-path remote/Cargo.toml --all-targets --locked -- -D warnings
+cargo test --manifest-path remote/Cargo.toml --locked
+```
+
+The [release workflow](../.github/workflows/release.yml) builds the Linux musl targets separately.
 
 ## Test Boundaries
 
