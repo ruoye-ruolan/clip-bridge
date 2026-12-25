@@ -2,7 +2,7 @@
 
 Last updated: 2026-10-25.
 
-ClipBridge 0.4.1 leaves the Mac clipboard unchanged. Local applications continue receiving the original image. For an SSH CLI, enable the Linux companion and reconnect SSH once to load its Bash/Zsh integration. Then run `codex`, `claude` or `opencode` normally. The companion provides a private X11 image clipboard without changing Ghostty shortcuts or inserting a file path into the terminal.
+ClipBridge 0.4.2 leaves the Mac clipboard unchanged. Local applications continue receiving the original image. For an SSH CLI, enable the Linux companion and reconnect SSH once to load its Bash/Zsh integration. Then run `codex`, `claude`, `opencode` or `agy` normally. The companion provides a private X11 image clipboard without changing Ghostty shortcuts or inserting a file path into the terminal.
 
 Versions before 0.3 replaced the Mac clipboard with an uploaded file path, which terminal text paste could transmit directly. Image paste needs the remote CLI to read actual image data. Version 0.3 introduced an explicit launch wrapper to supply that connection; 0.3.1 invokes it automatically through shell integration.
 
@@ -39,7 +39,7 @@ Default setup supports x86_64 and aarch64 Linux, including WSL2. On the remote a
 - Working SSH authentication and a verified host key.
 - `xvfb-run`, `Xvfb`, `xauth`, `xclip` and `sha256sum`.
 - A POSIX shell, ordinary file utilities and an accessible Linux `/proc` filesystem.
-- The desired CLI (`codex`, `claude` or `opencode`) on the interactive shell's PATH, with its own image-input dependencies.
+- The desired CLI (`codex`, `claude`, `opencode` or `agy`) on the interactive shell's PATH, with its own image-input dependencies.
 
 Choose an image directory owned and writable by the SSH account, without group/other write permission. `clipbridge setup` defaults to `.local/share/clipbridge/images` under the remote account's home and creates it privately if needed. Existing directory permissions are preserved. See [destination configuration](usage.md#configure-the-destination).
 
@@ -67,7 +67,7 @@ Choose an SSH alias, accept the remote-home image directory or provide another, 
 clipbridge setup --host dev-server --start
 ```
 
-This checks the destination and Linux architecture, downloads the matching prebuilt companion and SHA-256 sidecar on the Mac, uploads the verified binary over SSH, installs Bash/Zsh integration, enables remote publication and applies the selected startup setting. Downloads are pinned to the Mac toolkit's exact GitHub release tag. ClipBridge 0.4.1 uses the companion assets attached to its [release](https://github.com/ruoye-ruolan/clip-bridge/releases/tag/v0.4.1); see [offline assets](installation.md#local-assets-and-offline-installation) for local development or restricted download access.
+This checks the destination and Linux architecture, downloads the matching prebuilt companion and SHA-256 sidecar on the Mac, uploads the verified binary over SSH, installs Bash/Zsh integration, enables remote publication and applies the selected startup setting. Downloads are pinned to the Mac toolkit's exact GitHub release tag. ClipBridge 0.4.2 requires matching 0.4.2 release assets for prebuilt setup; see [offline assets](installation.md#local-assets-and-offline-installation) for local development or restricted download access.
 
 Use `--no-start` instead of `--start` to leave monitoring stopped and disable existing managed login startup. Use `--no-shell` to keep explicit wrapper launches; it does not remove hooks already installed. See [setup options and failure handling](usage.md#one-time-setup).
 
@@ -81,7 +81,7 @@ clipbridge remote setup
 
 This command uses the existing JSON destination and prebuilt assets by default. It enables `remote_clipboard` after successful checks, but does not restart the Mac monitor. Run `clipbridge restart` if that flag changed; stop and rerun a foreground monitor instead when appropriate. A custom configuration can be selected with `clipbridge --config /absolute/path/config.json remote setup`.
 
-Companion 0.3.2 accepts its own backend and the explicitly compatible 0.3.1 backend. A running 0.3.1 backend and its image can remain active during this update. Exact unmodified older shell snippets upgrade safely; edited snippets and unknown files are refused without modification. Reload integration and relaunch agents started without it. Already integrated agents need no relaunch when the backend remains unchanged.
+Companion 0.3.3 accepts its own backend and the explicitly compatible 0.3.1 and 0.3.2 backends. A running 0.3.1 backend and its image can remain active during this update. Exact unmodified older shell snippets upgrade safely; edited snippets and unknown files are refused without modification. Reload integration and relaunch agents started without it. Already integrated agents need no relaunch when the backend remains unchanged.
 
 If setup reports an incompatible backend, explicitly stop it, repeat setup and relaunch remote CLIs:
 
@@ -124,9 +124,11 @@ codex
 claude
 # Or:
 opencode
+# Or, for Antigravity CLI:
+agy
 ```
 
-Arguments work as usual, for example `codex resume`. The integration defines shell functions for these three command names, leaving their installed executables unchanged. Each launch obtains the current private clipboard connection and sets `DISPLAY` and `XAUTHORITY` only for the application, while clearing its `WAYLAND_DISPLAY`. The parent shell's display settings remain unchanged.
+Arguments work as usual, for example `codex resume`. The integration defines shell functions for each of these command names, leaving their installed executables unchanged. Each launch obtains the current private clipboard connection and sets `DISPLAY` and `XAUTHORITY` only for the application, while clearing its `WAYLAND_DISPLAY`. The parent shell's display settings remain unchanged.
 
 To keep the current remote Bash/Zsh session, load the installed snippet once before launching the CLI:
 
@@ -138,7 +140,7 @@ If you use tmux, run that command inside the existing pane or create a new pane.
 
 ### Manual Launch and Custom Shells
 
-The explicit wrapper remains available for other applications, unsupported shells, or an existing `codex`/`claude`/`opencode` alias or function that the integration preserves:
+The explicit wrapper remains available for other applications, unsupported shells, or an existing `codex`/`claude`/`opencode`/`agy` alias or function that the integration preserves:
 
 ```sh
 ~/.local/bin/clipbridge-remote run -- codex
@@ -146,6 +148,7 @@ The explicit wrapper remains available for other applications, unsupported shell
 ~/.local/bin/clipbridge-remote run -- claude
 # Or:
 ~/.local/bin/clipbridge-remote run -- opencode
+~/.local/bin/clipbridge-remote run -- agy
 ```
 
 Arguments after the application name are passed directly to it. If the remote shell cannot find the application, use its actual absolute path, for example `~/.local/bin/clipbridge-remote run -- ~/.local/bin/codex` when that is where Codex is installed. Calling an application by its absolute path bypasses the shell function, so use the explicit wrapper in that case.
@@ -210,7 +213,7 @@ If attachments do not appear, confirm the following:
 
 - The Mac monitor has reloaded a configuration containing `"remote_clipboard": true`.
 - A matching ordinary `ssh ALIAS` session remains open and the latest image has reached the remote-ready state.
-- The remote shell loaded the integration before launching the CLI, including inside tmux if used. Run `type codex`, `type claude` or `type opencode`: a managed launch uses a shell function. If it resolves directly to a binary or a different custom function, reconnect/reload the integration or use the explicit wrapper.
+- The remote shell loaded the integration before launching the CLI, including inside tmux if used. Run `type codex`, `type claude`, `type opencode` or `type agy`: a managed launch uses a shell function. If it resolves directly to a binary or a different custom function, reconnect/reload the integration or use the explicit wrapper.
 - The CLI receives its image-paste shortcut; terminal text paste is a different operation.
 - The remote CLI supports the companion's X11 image clipboard in that environment. WSL-specific Windows clipboard behavior needs separate verification.
 

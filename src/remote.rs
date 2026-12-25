@@ -446,9 +446,9 @@ pub fn setup_with_options(
     };
     enable_configuration(config_path, &original)?;
     let startup = if integrate_shell {
-        "Reconnect SSH once, then start codex, claude or opencode normally. Existing CLI processes need to be relaunched."
+        "Reconnect SSH once, then start codex, claude, opencode or agy normally. Existing CLI processes need to be relaunched."
     } else {
-        "Manual startup selected. In your SSH terminal, launch with:\n  ~/.local/bin/clipbridge-remote run -- codex\n  ~/.local/bin/clipbridge-remote run -- claude\n  ~/.local/bin/clipbridge-remote run -- opencode"
+        "Manual startup selected. In your SSH terminal, launch with:\n  ~/.local/bin/clipbridge-remote run -- codex\n  ~/.local/bin/clipbridge-remote run -- claude\n  ~/.local/bin/clipbridge-remote run -- opencode\n  ~/.local/bin/clipbridge-remote run -- agy"
     };
     Ok(format!(
         "{deployment}Remote image clipboard enabled in {}.\nRestart local ClipBridge to load this setting.\n{startup}\nWait for the remote-ready notification before Ctrl+V.",
@@ -776,7 +776,7 @@ mod tests {
             let message =
                 setup_with_options(&ctx, &path, true, SetupMode::Prebuilt, Some(assets.path()))
                     .unwrap();
-            assert!(message.contains("start codex, claude or opencode normally"));
+            assert!(message.contains("start codex, claude, opencode or agy normally"));
             let saved: Value = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
             assert_eq!(saved["remote_clipboard"], true);
             assert_eq!(saved["ssh_aliases"], serde_json::json!(["lan"]));
@@ -1243,7 +1243,7 @@ esac
         let runner = Arc::new(Fake::default());
         let ctx = context(home.path(), runner.clone());
         let message = setup(&ctx, &path).unwrap();
-        assert!(message.contains("start codex, claude or opencode normally"));
+        assert!(message.contains("start codex, claude, opencode or agy normally"));
         assert!(runner.calls.lock().unwrap().iter().any(|call| {
             call.args
                 .last()

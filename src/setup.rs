@@ -256,7 +256,7 @@ fn execute_with(
         }
     };
     let launch = if options.integrate_shell {
-        "Open a new SSH shell, then run codex, claude or opencode normally. Existing CLI processes need relaunching."
+        "Open a new SSH shell, then run codex, claude, opencode or agy normally. Existing CLI processes need relaunching."
     } else {
         "Shell integration was skipped. In the SSH terminal use clipbridge-remote run -- APPLICATION."
     };
@@ -385,7 +385,7 @@ mod tests {
         assert_eq!(fixture.runner.action_count("bootstrap"), 1);
         assert!(fixture.ctx.plist_path().is_file());
         assert!(message.contains("Login startup is enabled"));
-        assert!(message.contains("codex, claude or opencode"));
+        assert!(message.contains("codex, claude, opencode or agy"));
         assert!(!message.contains("clipbridge-setup-"));
     }
 

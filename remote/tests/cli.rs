@@ -215,39 +215,41 @@ impl Drop for VersionedBackend {
 
 #[test]
 fn compatible_legacy_backend_supports_status_run_and_publish_without_restart() {
-    let fixture = Fixture::new();
-    let backend = VersionedBackend::new(&fixture, "0.3.1");
-    assert!(
-        fixture
-            .success(&["status"])
-            .contains("0.3.1 is running; image ready")
-    );
-    let output = fixture.success(&[
+    for version in ["0.3.1", "0.3.2"] {
+        let fixture = Fixture::new();
+        let backend = VersionedBackend::new(&fixture, version);
+        assert!(
+            fixture
+                .success(&["status"])
+                .contains(&format!("{version} is running; image ready"))
+        );
+        let output = fixture.success(&[
         "run", "--", "/bin/sh", "-c",
         "printf '%s\\n' \"$DISPLAY\" \"$XAUTHORITY\" \"${WAYLAND_DISPLAY-unset}\" \"$XDG_SESSION_TYPE\"",
     ]);
-    assert_eq!(
-        output,
-        format!(
-            ":90\n{}\nunset\nx11\n",
-            fixture.state.join("authority").display()
-        )
-    );
-    let image = fixture.image("legacy.png", b"unchanged protocol");
-    assert_eq!(
-        fixture.success(&["publish", image.to_str().unwrap()]),
-        "Image ready on the remote clipboard.\n"
-    );
-    assert_eq!(backend.finish(), ["status", "status", "status", "publish"]);
-    assert!(
-        !fixture.state.join("starts").exists(),
-        "compatible backend must be reused"
-    );
+        assert_eq!(
+            output,
+            format!(
+                ":90\n{}\nunset\nx11\n",
+                fixture.state.join("authority").display()
+            )
+        );
+        let image = fixture.image("legacy.png", b"unchanged protocol");
+        assert_eq!(
+            fixture.success(&["publish", image.to_str().unwrap()]),
+            "Image ready on the remote clipboard.\n"
+        );
+        assert_eq!(backend.finish(), ["status", "status", "status", "publish"]);
+        assert!(
+            !fixture.state.join("starts").exists(),
+            "compatible backend must be reused"
+        );
+    }
 }
 
 #[test]
 fn unknown_backend_versions_are_rejected_without_modifying_server_state() {
-    for version in ["0.3.0", "0.3.3", "9.0.0", "0.3.1-custom"] {
+    for version in ["0.3.0", "0.3.4", "9.0.0", "0.3.1-custom"] {
         let fixture = Fixture::new();
         let backend = VersionedBackend::new(&fixture, version);
         let result = fixture.run(&["status"]);

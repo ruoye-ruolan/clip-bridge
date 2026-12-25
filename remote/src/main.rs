@@ -82,10 +82,10 @@ struct Response {
 
 fn compatible_server_version(version: &str) -> bool {
     version == env!("CARGO_PKG_VERSION")
-        // 0.3.2 changes shell integration only; the 0.3.1 wire format and
+        // 0.3.2 and 0.3.3 change shell integration only; the 0.3.1 wire format and
         // clipboard behavior are unchanged. Keep the exception version-paired
         // so a future companion cannot silently inherit this compatibility.
-        || matches!((env!("CARGO_PKG_VERSION"), version), ("0.3.2", "0.3.1"))
+        || matches!((env!("CARGO_PKG_VERSION"), version), ("0.3.3", "0.3.1" | "0.3.2"))
 }
 
 impl Response {

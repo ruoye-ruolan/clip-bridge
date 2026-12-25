@@ -93,7 +93,7 @@ fn linux_architectures_have_one_versioned_asset_without_wsl_special_cases() {
     );
     assert!(release::remote_target("armv7l").is_err());
     assert!(release::remote_asset_name("../../other").is_err());
-    assert_eq!(release::companion_version(), "0.3.2");
+    assert_eq!(release::companion_version(), "0.3.3");
 }
 #[test]
 fn official_download_is_https_bounded_versioned_and_checksum_verified() {

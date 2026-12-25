@@ -4,21 +4,21 @@ Last updated: 2026-10-25.
 
 Copy a screenshot on your Mac and paste it as an image into a Linux or WSL2 CLI over SSH. ClipBridge keeps the original Mac clipboard image and publishes a copy to a private remote image clipboard.
 
-**ClipBridge 0.4.1** bundles Linux companion 0.3.2. Install a native Mac package or use the Claude Code plugin for guided setup; neither path needs Rust or Cargo. Source builds and local assets remain available for [development and offline installation](docs/installation.md).
+**ClipBridge 0.4.2 (unreleased)** bundles Linux companion 0.3.3. Install a native Mac package or use the Claude Code plugin for guided setup; neither path needs Rust or Cargo. Source builds and local assets remain available for [development and offline installation](docs/installation.md).
 
 ## Install and Set Up on Your Mac
 
-Download the matching Mac archive and its `.sha256` file from [ClipBridge 0.4.1](https://github.com/ruoye-ruolan/clip-bridge/releases/tag/v0.4.1):
+Once 0.4.2 is published, download the matching Mac archive and its `.sha256` file from [ClipBridge 0.4.2](https://github.com/ruoye-ruolan/clip-bridge/releases/tag/v0.4.2):
 
-- Apple Silicon: `clipbridge-0.4.1-aarch64-apple-darwin.tar.gz`
-- Intel: `clipbridge-0.4.1-x86_64-apple-darwin.tar.gz`
+- Apple Silicon: `clipbridge-0.4.2-aarch64-apple-darwin.tar.gz`
+- Intel: `clipbridge-0.4.2-x86_64-apple-darwin.tar.gz`
 
 For Apple Silicon, run from the download directory:
 
 ```sh
-shasum -a 256 -c clipbridge-0.4.1-aarch64-apple-darwin.tar.gz.sha256
-tar -xzf clipbridge-0.4.1-aarch64-apple-darwin.tar.gz
-cd clipbridge-0.4.1-aarch64-apple-darwin
+shasum -a 256 -c clipbridge-0.4.2-aarch64-apple-darwin.tar.gz.sha256
+tar -xzf clipbridge-0.4.2-aarch64-apple-darwin.tar.gz
+cd clipbridge-0.4.2-aarch64-apple-darwin
 ./install.sh
 export PATH="$HOME/.local/bin:$PATH"
 clipbridge setup
@@ -40,6 +40,8 @@ Open Claude Code **on the Mac whose clipboard you want to sync**, then add and i
 
 Complete the plugin install flow before invoking setup. The plugin guides installation and configuration; the native program runs independently of the plugin cache. It also provides `/clipbridge:status` and `/clipbridge:doctor`. See the [plugin guide](docs/plugins.md) for scope, updates and removal.
 
+For the Mac and WSL steps, including upgrades from a handwritten `agy` function, see [Configure Antigravity CLI on WSL](docs/plugins.md#configure-antigravity-cli-on-wsl).
+
 ## Use It
 
 Open a new SSH shell after setup and keep it connected:
@@ -56,6 +58,8 @@ codex
 claude
 # Or:
 opencode
+# Or, for Antigravity CLI:
+agy
 ```
 
 Copy a new image on the Mac, wait for **remote image clipboard ready**, then use the CLI's image-paste shortcut. Local image paste remains available. Existing CLI processes launched without integration need relaunching; existing aliases/functions are preserved. See [remote image use](docs/remote-images.md) for shell reloads, custom commands and terminal-specific validation limits.

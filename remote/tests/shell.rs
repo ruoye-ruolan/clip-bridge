@@ -47,6 +47,10 @@ impl Fixture {
             "#!/bin/sh\nprintf 'claude:%s\\n' \"$@\"\nexit 29\n",
         );
         fixture.script("bin/opencode", "#!/bin/sh\nprintf 'opencode:%s:%s:%s\\n' \"$DISPLAY\" \"$XAUTHORITY\" \"${WAYLAND_DISPLAY-unset}\"\nprintf 'arg:%s\\n' \"$@\"\nexit 31\n");
+        fixture.script(
+            "bin/agy",
+            "#!/bin/sh\nprintf 'agy:%s:%s\\n' \"$DISPLAY\" \"$1\"\nexit 37\n",
+        );
         fixture
     }
 
@@ -208,6 +212,55 @@ fn opencode_aliases_and_functions_are_preserved_in_bash_and_zsh() {
                     .contains("existing opencode alias/function")
             );
         }
+    }
+}
+
+#[test]
+fn upgrades_opencode_snippet_and_wraps_agy_in_bash_and_zsh() {
+    let fixture = Fixture::new();
+    fixture.success(&["shell", "install"]);
+    let old = r#"# Managed by clipbridge-remote shell install. Do not edit.
+case $- in
+    *i*)
+        if [ "${_CLIPBRIDGE_CODEX_WRAPPED-}" != 1 ]; then
+            if alias codex >/dev/null 2>&1 || typeset -f codex >/dev/null 2>&1; then
+                printf '%s\n' 'ClipBridge: keeping your existing codex alias/function; use clipbridge-remote run -- codex explicitly.' >&2
+            else
+                function codex { "$HOME/.local/bin/clipbridge-remote" run -- codex "$@"; }
+                _CLIPBRIDGE_CODEX_WRAPPED=1
+            fi
+        fi
+        if [ "${_CLIPBRIDGE_CLAUDE_WRAPPED-}" != 1 ]; then
+            if alias claude >/dev/null 2>&1 || typeset -f claude >/dev/null 2>&1; then
+                printf '%s\n' 'ClipBridge: keeping your existing claude alias/function; use clipbridge-remote run -- claude explicitly.' >&2
+            else
+                function claude { "$HOME/.local/bin/clipbridge-remote" run -- claude "$@"; }
+                _CLIPBRIDGE_CLAUDE_WRAPPED=1
+            fi
+        fi
+        if [ "${_CLIPBRIDGE_OPENCODE_WRAPPED-}" != 1 ]; then
+            if alias opencode >/dev/null 2>&1 || typeset -f opencode >/dev/null 2>&1; then
+                printf '%s\n' 'ClipBridge: keeping your existing opencode alias/function; use clipbridge-remote run -- opencode explicitly.' >&2
+            else
+                function opencode { "$HOME/.local/bin/clipbridge-remote" run -- opencode "$@"; }
+                _CLIPBRIDGE_OPENCODE_WRAPPED=1
+            fi
+        fi
+        ;;
+esac
+"#;
+    fs::write(fixture.snippet(), old).unwrap();
+    fixture.success(&["shell", "install"]);
+    for shell in ["bash", "zsh"] {
+        let script = format!(". {}; agy 'two words'", quote(&fixture.snippet()));
+        let result = fixture.shell(shell, &script, true);
+        assert_eq!(result.status.code(), Some(37));
+        assert_eq!(result.stdout, b"agy::99:two words\n");
+        let script = format!(
+            "function agy {{ printf kept; }}; . {}; agy",
+            quote(&fixture.snippet())
+        );
+        assert_eq!(fixture.shell(shell, &script, true).stdout, b"kept");
     }
 }
 
