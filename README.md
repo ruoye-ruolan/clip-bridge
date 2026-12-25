@@ -4,11 +4,11 @@ Last updated: 2026-10-25.
 
 Copy a screenshot on your Mac and paste it as an image into a Linux or WSL2 CLI over SSH. ClipBridge keeps the original Mac clipboard image and publishes a copy to a private remote image clipboard.
 
-**ClipBridge 0.4.2 (unreleased)** bundles Linux companion 0.3.3. Install a native Mac package or use the Claude Code plugin for guided setup; neither path needs Rust or Cargo. Source builds and local assets remain available for [development and offline installation](docs/installation.md).
+**ClipBridge 0.4.2** bundles Linux companion 0.3.3. Install a native Mac package or use the Claude Code plugin for guided setup; neither path needs Rust or Cargo. Source builds and local assets remain available for [development and offline installation](docs/installation.md).
 
 ## Install and Set Up on Your Mac
 
-Once 0.4.2 is published, download the matching Mac archive and its `.sha256` file from [ClipBridge 0.4.2](https://github.com/ruoye-ruolan/clip-bridge/releases/tag/v0.4.2):
+Download the matching Mac archive and its `.sha256` file from [ClipBridge 0.4.2](https://github.com/ruoye-ruolan/clip-bridge/releases/tag/v0.4.2):
 
 - Apple Silicon: `clipbridge-0.4.2-aarch64-apple-darwin.tar.gz`
 - Intel: `clipbridge-0.4.2-x86_64-apple-darwin.tar.gz`

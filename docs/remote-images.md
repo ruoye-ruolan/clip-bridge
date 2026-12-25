@@ -140,9 +140,9 @@ If you use tmux, run that command inside the existing pane or create a new pane.
 
 ### Configure Antigravity CLI on WSL
 
-Managed `agy` startup requires companion 0.3.3, included in the upcoming Mac 0.4.2 release. With 0.4.1 already configured, you can launch Antigravity now by running `~/.local/bin/clipbridge-remote run -- agy` at the WSL shell prompt.
+Managed `agy` startup requires companion 0.3.3, included in the Mac 0.4.2 release. With 0.4.1 already configured, you can launch Antigravity now by running `~/.local/bin/clipbridge-remote run -- agy` at the WSL shell prompt.
 
-Once the 0.4.2 native assets are published, use these steps with Antigravity CLI installed on WSL:
+Use these steps with Antigravity CLI installed on WSL:
 
 1. **Mac, in a terminal.** After installing ClipBridge 0.4.2, run `clipbridge setup` and select the SSH alias for WSL. Setup installs the remote companion and its shell integration.
 2. **Mac, in a terminal.** Open a fresh SSH session to WSL using that alias. For example, run `ssh dev-server` if your alias is `dev-server`.

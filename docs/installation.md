@@ -4,7 +4,7 @@ Last updated: 2026-10-25.
 
 ClipBridge 0.4.2 installs a native executable into your Mac user account, independently of the checkout or plugin cache. Its Linux companion is version 0.3.3 and supports ordinary Linux servers and WSL2.
 
-Once published, the native Mac packages, Linux companion binaries and checksums will be available from [ClipBridge 0.4.2](https://github.com/ruoye-ruolan/clip-bridge/releases/tag/v0.4.2). Trusted local assets and source builds are supported as alternatives.
+The native Mac packages, Linux companion binaries and checksums are available from [ClipBridge 0.4.2](https://github.com/ruoye-ruolan/clip-bridge/releases/tag/v0.4.2). Trusted local assets and source builds are supported as alternatives.
 
 ## Requirements
 
