@@ -28,7 +28,9 @@ Use the Intel filename on Intel Macs. Setup asks for your SSH alias, defaults th
 
 The remote host needs `xvfb-run`, `Xvfb`, `xauth` and `xclip`. A desktop session is unnecessary. If dependencies are missing, setup prints instructions for your administrator; it does not install system packages. See [installation](docs/installation.md) and [Linux prerequisites](docs/remote-images.md#prepare-the-linux-host).
 
-## Set Up Through Claude Code
+For the Mac and WSL steps, including upgrades from a handwritten `agy` function, see [Configure Antigravity CLI on WSL](docs/remote-images.md#configure-antigravity-cli-on-wsl).
+
+## Optional Setup Through Claude Code
 
 Open Claude Code **on the Mac whose clipboard you want to sync**, then add and install the plugin:
 
@@ -39,8 +41,6 @@ Open Claude Code **on the Mac whose clipboard you want to sync**, then add and i
 ```
 
 Complete the plugin install flow before invoking setup. The plugin guides installation and configuration; the native program runs independently of the plugin cache. It also provides `/clipbridge:status` and `/clipbridge:doctor`. See the [plugin guide](docs/plugins.md) for scope, updates and removal.
-
-For the Mac and WSL steps, including upgrades from a handwritten `agy` function, see [Configure Antigravity CLI on WSL](docs/plugins.md#configure-antigravity-cli-on-wsl).
 
 ## Use It
 

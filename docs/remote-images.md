@@ -138,6 +138,20 @@ To keep the current remote Bash/Zsh session, load the installed snippet once bef
 
 If you use tmux, run that command inside the existing pane or create a new pane. Reconnecting SSH alone does not reload an existing tmux shell. Direct `ssh dev-server COMMAND` invocations are outside the current session detector's supported pattern.
 
+### Configure Antigravity CLI on WSL
+
+Managed `agy` startup requires companion 0.3.3, included in the upcoming Mac 0.4.2 release. With 0.4.1 already configured, you can launch Antigravity now by running `~/.local/bin/clipbridge-remote run -- agy` at the WSL shell prompt.
+
+Once the 0.4.2 native assets are published, use these steps with Antigravity CLI installed on WSL:
+
+1. **Mac, in a terminal.** After installing ClipBridge 0.4.2, run `clipbridge setup` and select the SSH alias for WSL. Setup installs the remote companion and its shell integration.
+2. **Mac, in a terminal.** Open a fresh SSH session to WSL using that alias. For example, run `ssh dev-server` if your alias is `dev-server`.
+3. **WSL, at the Bash or Zsh prompt.** Run `type agy`. With managed integration loaded it reports a shell function that calls `clipbridge-remote run -- agy`. Run `agy` in that shell.
+4. **Mac, on the desktop.** Press Control–Shift–Command–4 and select a region. Wait for the **remote image clipboard ready** notification.
+5. **WSL, inside Antigravity.** Press Ctrl+V. The attachment indicator (for example, `1 media attached`) confirms the image reached the current prompt. Press Ctrl+O to inspect it before sending.
+
+If you previously added an `agy` alias or function yourself, setup preserves it. To switch to the managed function, remove only your own `agy` definition from the WSL shell startup file where you added it (usually `~/.bashrc` or `~/.zshrc`). Open a fresh SSH shell and repeat step 3.
+
 ### Manual Launch and Custom Shells
 
 The explicit wrapper remains available for other applications, unsupported shells, or an existing `codex`/`claude`/`opencode`/`agy` alias or function that the integration preserves:
